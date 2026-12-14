@@ -25,3 +25,5 @@ Install order: CRM addon alone first (REV-01), then all three on a fresh DB (REV
 - `docs/BACKLOG.md` — stories, owners, dependencies
 - `docs/INTERFACES.md` — agreed field/method names (fill in on day 1)
 - `docs/DEMO_CHECKLIST.md` — D1–D5 demo scripts and review gates
+
+# crm_sales_approval
