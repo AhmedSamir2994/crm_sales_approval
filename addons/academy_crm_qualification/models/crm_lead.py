@@ -1,10 +1,19 @@
-from odoo import models
+from odoo import fields, models
 
 
 class CrmLead(models.Model):
     _inherit = "crm.lead"
 
-    # CRM-01: training_customer_need, training_budget_band, training_followup_date
-    # CRM-02: training_qualification_state, action_training_qualify, action_training_reopen
-    # CRM-05: write()/copy() protection
-    # CRM-06: tracking on training_qualification_state
+    training_customer_need = fields.Text(string="Customer Need")
+    training_budget_band = fields.Selection(
+        selection=[
+            ("unknown", "Unknown"),
+            ("low", "Low"),
+            ("medium", "Medium"),
+            ("high", "High"),
+        ],
+        string="Budget Band",
+        default="unknown",
+        required=True,
+    )
+    training_followup_date = fields.Date(string="Next Follow-up")
