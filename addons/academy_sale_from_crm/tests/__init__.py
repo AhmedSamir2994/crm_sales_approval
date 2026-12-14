@@ -1,0 +1,1 @@
+from . import test_academy_sale_from_crm_placeholder
