@@ -59,4 +59,51 @@
         </field>
     </record>
 
+        </field>
+    </record>
+
+
+    <record id="crm_lead_view_search_inherit_qualification" model="ir.ui.view">
+
+        <field name="name">crm.lead.search.qualification</field>
+        <field name="model">crm.lead</field>
+
+        <field name="inherit_id" ref="crm.view_crm_case_opportunities_filter"/>
+
+        <field name="arch" type="xml">
+
+            <xpath expr="//search" position="inside">
+
+                <!-- Needs Qualification -->
+                <filter name="needs_qualification"
+                        string="Needs Qualification"
+                        domain="[
+                            ('type', '=', 'opportunity'),
+                            ('active', '=', True),
+                            ('training_qualification_state', '=', 'draft')
+                        ]"/>
+
+                <!-- Qualified -->
+                <filter name="qualified"
+                        string="Qualified"
+                        domain="[
+                            ('type', '=', 'opportunity'),
+                            ('active', '=', True),
+                            ('training_qualification_state', '=', 'qualified')
+                        ]"/>
+
+                <!-- Follow-up Due -->
+                <filter name="followup_due"
+                        string="Follow-up Due"
+                        domain="[
+                            ('type', '=', 'opportunity'),
+                            ('active', '=', True),
+                            ('training_followup_date', '!=', False),
+                            ('training_followup_date', '&lt;=', context_today())
+                        ]"/>
+
+            </xpath>
+
+        </field>
+    </record>
 </odoo>
