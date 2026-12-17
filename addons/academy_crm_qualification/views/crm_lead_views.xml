@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <!-- CRM-03: form inheritance; CRM-04: search filters -->
-
     <record id="crm_lead_view_form_inherit_qualification"
             model="ir.ui.view">
 
@@ -55,10 +54,6 @@
                 </page>
 
             </xpath>
-
-        </field>
-    </record>
-
         </field>
     </record>
 
