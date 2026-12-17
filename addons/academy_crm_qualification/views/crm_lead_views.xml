@@ -1,4 +1,62 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <!-- CRM-03: form inheritance; CRM-04: search filters -->
+
+    <record id="crm_lead_view_form_inherit_qualification"
+            model="ir.ui.view">
+
+        <field name="name">crm.lead.form.qualification</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+
+        <field name="arch" type="xml">
+
+            <!-- Statusbar and Buttons -->
+            <xpath expr="//header" position="inside">
+
+                <field name="training_qualification_state"
+                       widget="statusbar"
+                       statusbar_visible="draft,qualified"
+                       invisible="type != 'opportunity' or not active"/>
+
+                <button name="action_training_qualify"
+                        type="object"
+                        string="Qualify"
+                        class="btn-primary"
+                        invisible="type != 'opportunity' or not active or training_qualification_state != 'draft'"/>
+
+                <button name="action_training_reopen"
+                        type="object"
+                        string="Reopen"
+                        class="btn-secondary"
+                        invisible="type != 'opportunity' or not active or training_qualification_state != 'qualified'"/>
+
+            </xpath>
+
+
+            <!-- Qualification Section -->
+            <xpath expr="//notebook" position="inside">
+
+                <page string="Qualification"
+                      name="qualification"
+                      invisible="type != 'opportunity'">
+
+                    <group>
+                        <group>
+                            <field name="training_customer_need"/>
+                        </group>
+
+                        <group>
+                            <field name="training_budget_band"/>
+                            <field name="training_followup_date"/>
+                        </group>
+                    </group>
+
+                </page>
+
+            </xpath>
+
+        </field>
+    </record>
+
 </odoo>
